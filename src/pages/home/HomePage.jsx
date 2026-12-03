@@ -2,12 +2,10 @@ import { Link } from 'react-router'
 
 import boardingArrow from '@/assets/icons/boarding-arrow.svg'
 import planeIcon from '@/assets/icons/plane.svg'
-import heroPlaneImage from '@/assets/images/home/hero-plane.webp'
-import heroSuitcaseImage from '@/assets/images/home/hero-suitcase.webp'
-import heroWatchImage from '@/assets/images/home/hero-watch.webp'
 import useScaleToFit from '@/shared/layout/scale-to-fit/useScaleToFit.js'
 import StoreHeader from '@/shared/layout/store-header/StoreHeader.jsx'
 
+import { heroPlane, heroSuitcase, heroWatch } from './heroImages.js'
 import styles from './HomePage.module.scss'
 
 /** 히어로 설계 캔버스 — 390×844에서 헤더 97과 상태바 44를 뺀 크기. */
@@ -43,13 +41,25 @@ export function Component() {
           </div>
 
           <div className={styles.introSuitcase} aria-hidden="true">
-            <img src={heroSuitcaseImage} alt="" />
+            <img
+              sizes={heroSuitcase.sizes}
+              srcSet={heroSuitcase.srcSet}
+              src={heroSuitcase.src}
+              alt=""
+            />
           </div>
           <div className={styles.introPlane} aria-hidden="true">
-            <img src={heroPlaneImage} alt="" />
+            {/* 첫 화면의 LCP다. main.jsx가 같은 후보로 미리 받기 시작한다. */}
+            <img
+              sizes={heroPlane.sizes}
+              srcSet={heroPlane.srcSet}
+              src={heroPlane.src}
+              alt=""
+              fetchPriority="high"
+            />
           </div>
           <div className={styles.introWatch} aria-hidden="true">
-            <img src={heroWatchImage} alt="" />
+            <img sizes={heroWatch.sizes} srcSet={heroWatch.srcSet} src={heroWatch.src} alt="" />
           </div>
 
           <div className={styles.introCopy}>
